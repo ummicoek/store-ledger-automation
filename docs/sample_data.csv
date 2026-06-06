@@ -1,0 +1,5 @@
+date,store,type,category,amount,currency,note,source,record_id
+2026-06-01,Toko Amin,income,sales,125000,IDR,Penjualan pagi,manual,txn-001
+2026-06-01,Toko Amin,expense,supplies,45000,IDR,Kertas struk,manual,txn-002
+2026-06-02,Toko Amin,income,sales,98000,IDR,Penjualan siang,manual,txn-003
+2026-06-02,Toko Amin,expense,transport,18000,IDR,Ojek supplier,manual,txn-004
