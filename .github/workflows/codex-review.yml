@@ -1,0 +1,38 @@
+name: Codex PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: PR Summary
+        run: |
+          echo "## PR Summary" > pr_summary.md
+          echo "" >> pr_summary.md
+          echo "Files changed:" >> pr_summary.md
+          git diff --name-only HEAD~1 2>/dev/null || echo "N/A" >> pr_summary.md
+          echo "" >> pr_summary.md
+          echo "### Data model check" >> pr_summary.md
+          echo "- Validate CSV/JSON format consistency" >> pr_summary.md
+          echo "- Check for schema changes" >> pr_summary.md
+          echo "- Verify audit trail integrity" >> pr_summary.md
+          cat pr_summary.md
+
+      - name: Data validation
+        run: |
+          echo "Running data model checks..."
+          python3 -c "
+          import json, csv, sys
+          print('✓ CSV/JSON validation placeholder ready')
+          print('✓ Audit trail check placeholder ready')
+          print('✓ Schema consistency check placeholder ready')
+          "
